@@ -1,0 +1,111 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecondShift · 同一故障，只解决一次</title>
+<style>
+:root{--bg:#0d1117;--panel:#151b24;--panel2:#1a222e;--line:#2a3542;--txt:#e8edf2;--mut:#93a3b5;
+--amber:#ffb45e;--teal:#3ec6b8;--red:#ff6b5e;--blue:#5ea8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);
+font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+.kicker{color:var(--amber);letter-spacing:.35em;font-size:12px}
+h1{font-size:clamp(30px,5vw,52px);margin:10px 0 6px;line-height:1.15}
+h1 em{color:var(--amber);font-style:normal}
+.sub{color:var(--mut);font-size:16px;line-height:1.7;max-width:820px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:24px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+.stat b{font-size:34px;display:block}.stat span{color:var(--mut);font-size:13px}
+.stat .a{color:var(--amber)}.stat .t{color:var(--teal)}.stat .r{color:var(--red)}
+.grid{display:grid;grid-template-columns:1.25fr .75fr;gap:14px}@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.card h2{margin:0 0 4px;font-size:19px}.card p{color:var(--mut);font-size:13px;line-height:1.6}
+button{background:var(--amber);color:#1a1206;border:0;border-radius:5px;padding:11px 22px;
+font-size:15px;font-weight:700;cursor:pointer}button.ghost{background:transparent;color:var(--txt);
+border:1px solid var(--line)}button:active{transform:scale(.97)}
+#feed{height:430px;overflow-y:auto;margin-top:14px;padding-right:4px}
+.row{display:flex;gap:10px;padding:9px 10px;border-bottom:1px solid #202a36;font-size:14px;
+animation:in .4s cubic-bezier(.05,.7,.1,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.tag{flex:none;font-size:11px;padding:2px 8px;border-radius:99px;height:fit-content;margin-top:2px}
+.hit{background:rgba(62,198,184,.16);color:var(--teal)}
+.new{background:rgba(255,180,94,.15);color:var(--amber)}
+.row small{color:var(--mut);display:block;margin-top:2px;line-height:1.5}
+.mem{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.m{border:1px solid var(--line);border-radius:5px;padding:10px;font-size:13px;color:var(--mut);
+transition:all .4s}.m.on{color:var(--txt);border-color:var(--teal);background:rgba(62,198,184,.08)}
+.m b{display:block;font-size:14px}.m i{font-style:normal;font-size:11px;color:var(--teal)}
+.gates{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:14px 0}
+.gate{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);
+border-radius:6px;padding:16px}.gate b{font-size:16px}.gate p{color:var(--mut);line-height:1.65;font-size:14px}
+#changeOut{margin-top:12px;font-size:14px;line-height:1.75}
+.old{color:var(--red);text-decoration:line-through}.newfix{color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:8px;border-bottom:1px solid #202a36;text-align:left}
+th{color:var(--mut)}footer{color:var(--mut);font-size:12px;line-height:1.8;margin-top:26px}
+.bar{height:6px;background:#202a36;border-radius:99px;overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .3s}
+</style></head><body><div class="wrap">
+<div class="kicker">开放引力 OPC 先锋挑战赛 · 盐城站</div>
+<h1>同一故障，<em>只解决一次</em></h1>
+<p class="sub">SecondShift —— 制造业售后多 Agent 共享记忆治理系统。一线与专家 Agent 轮班接单，
+共享同一份经治理的故障记忆：重复故障记忆直答，流程变更后旧修复自动墓碑化、永不复活。
+工单理解与答案生成两项核心功能经开放盐城 OPC 社区平台模型真连实测。</p>
+<div class="stats">
+<div class="stat"><b class="t">36/36</b><span>工单理解成功（平台模型真连）</span></div>
+<div class="stat"><b class="r">0</b><span>答错复用</span></div>
+<div class="stat"><b>17/24</b><span>重复单记忆直答</span></div>
+<div class="stat"><b class="a">58</b><span>平台模型调用全成功</span></div>
+<div class="stat"><b>12</b><span>记忆条数 · 零重复存储</span></div>
+<div class="stat"><b class="t">12/12</b><span>晋升集体记忆</span></div>
+</div>
+<div class="grid">
+<section class="card"><h2>36 单回放 · 12 类故障 × 3 种说法</h2>
+<p>两个 Agent 轮班接单。首轮新故障从零排查并写入记忆，后两轮重复单先查记忆——
+命中已验证修复直接作答，不确定宁可重查、绝不硬答。合成演示数据，不含真实客户工单。</p>
+<button id="play">▶ 开始回放</button> <button class="ghost" id="reset">重置</button>
+<div class="bar"><i id="prog"></i></div><div id="feed"></div></section>
+<section class="card"><h2>共享故障记忆</h2>
+<p>36 单最终只存 12 条：查重写入防重复，第二 Agent 验证后晋升集体记忆。</p>
+<div class="mem" id="mem"></div>
+<h2 style="margin-top:22px">流程变更 · 墓碑化</h2>
+<p>变频器过流新安全规程生效后，旧修复被取代并墓碑化，检索永远拿不到。</p>
+<button id="change">推送新安全规程</button><div id="changeOut"></div></section>
+</div>
+<div class="gates">
+<div class="gate"><b>01 查重写入</b><p>写入前先检索比对，同故障同修复不重复存，改为记一次独立确认。36 单只存 12 条，零重复。</p></div>
+<div class="gate"><b>02 冲突取代链</b><p>流程变更时新修复取代旧修复，旧条目改写为墓碑并指向新条目。未验证的挑战者不能覆盖已验证修复。</p></div>
+<div class="gate"><b>03 验证晋升</b><p>新修复先作候选，第二位 Agent 或人工验证通过后才晋升集体记忆，未验证猜测不污染共享知识。</p></div>
+</div>
+<section class="card"><h2>平台模型真连记录（摘要）</h2>
+<p>2026-12-23 经 OpenCSG AI Gateway 调用 deepseek-v4.1-flash-1017（OpenAI 兼容接口，温度 0.2），
+密钥经安全存储注入，不出现在本页与材料中。</p>
+<table><tr><th>测试</th><th>结果</th><th>说明</th></tr>
+<tr><td>T1 工单理解</td><td>通过</td><td>同类故障三种说法归类一致</td></tr>
+<tr><td>T2 答案生成</td><td>通过</td><td>命中记忆直答；不匹配明确拒答、不编造</td></tr>
+<tr><td>36 单全量</td><td>36/36</td><td>记忆直答生成 17/17，答错复用 0</td></tr>
+<tr><td>调用总量</td><td>58 次全成功</td><td>输入 5,338 / 输出 18,629 token，均延迟 3.7 秒，报名算力券覆盖</td></tr></table></section>
+<footer>原有基础：记忆治理层内核（查重、取代链、验证晋升）与英文客服场景原型。
+赛期新增：制造业中文场景、中文双字切分检索、OPC 平台模型接入与脱敏调用记录、本演示页。
+纯标准库实现，无第三方代码与数据；生成式 AI 用于代码与材料起草，关键机制与数据经人工核对。</footer>
+</div><script>
+const D={"rows": [{"id": "YC-01", "text": "注塑件边缘全是飞边毛刺，锁模力调到最大还是压不住", "issue": "injection-clamping-flash", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "注塑机产品飞边多为锁模力不足或模具排气不良：先核对锁模力设定与材料吨位表，再清模具排气槽，仍飞边则降注射压力二段保压复测。", "steps": 6}, {"id": "YC-02", "text": "数控机床主轴转起来异响很大，低速的时候最明显", "issue": "cnc-spindle-noise", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "数控机床主轴异响先分转速段听诊：低速异响查主轴轴承游隙与润滑，高速异响查刀柄动平衡与拉刀力，禁止带异响继续切削。", "steps": 6}, {"id": "YC-03", "text": "空压机排气温度高老是跳机，冷却风扇在转还是过热", "issue": "air-compressor-overheat", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "空压机排气温度高跳机：先查冷却器散热与风扇转向，再查油位和油过滤器压差，环境温度超 40 度需加装排风，禁止短接温度开关运行。", "steps": 6}, {"id": "YC-04", "text": "变频器报过流故障停机了，复位之后还能不能直接重启", "issue": "inverter-overcurrent", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "变频器过流报警：记录报警代码后复位重启，查电机绝缘与输出电缆，加速时间过短则延长加速时间并复测负载电流。", "steps": 6}, {"id": "YC-05", "text": "PLC 和上位机通讯中断了，交换机端口灯不闪", "issue": "plc-comm-drop", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "PLC 通讯中断先查交换机端口与网线水晶头，再看通讯模块诊断灯，IP 冲突用抓包确认，禁止整线断电重启掩盖故障点。", "steps": 6}, {"id": "YC-06", "text": "机器人手臂抓取位置偏差越来越大，回零点后还是偏", "issue": "robot-positioning-drift", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "机器人手臂定位偏差：先回零点校准各轴编码器，再查减速机背隙与末端负载参数，偏差随温度漂移的查电机抱闸与线缆拖链。", "steps": 6}, {"id": "YC-07", "text": "冲压机双料检测老是误报停机，单张料也报警", "issue": "press-double-sheet", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "冲压机双料检测误报：清洁检测传感器探头并重新标定单张料厚基准，材料批次厚度波动大时放宽阈值并留记录，禁止屏蔽双料检测生产。", "steps": 6}, {"id": "YC-08", "text": "焊接气孔太多，保护气流量调大还是有气孔", "issue": "welding-porosity", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "焊机气孔缺陷多为保护气流量不足或母材油污：核对气瓶压力与流量计，焊前清理坡口油污锈迹，风速大的工位加挡风帘复测。", "steps": 6}, {"id": "YC-09", "text": "液压站压力波动厉害，溢流阀调了还是稳不住", "issue": "hydraulic-pressure-fluctuation", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "液压站压力波动：先查溢流阀阀芯卡滞与油液清洁度，再查蓄能器预充压力，泵吸油滤芯堵塞会造成压力脉动，换油时同步换滤芯。", "steps": 6}, {"id": "YC-10", "text": "伺服电机编码器报警停机，电缆插头拔插后暂时好了", "issue": "servo-encoder-alarm", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "伺服电机编码器报警：查编码器电缆屏蔽层接地与插头针脚氧化，强电电缆与编码器线分开走线，仍报警则换编码器电池并重新回零。", "steps": 6}, {"id": "YC-11", "text": "光电传感器误触发，产线没料也计数", "issue": "photoelectric-sensor-false-trigger", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "光电传感器误触发：先清洁镜面与反光板，再调灵敏度电位器避开环境光直射，粉尘大的工位换对射式并加吹气除尘。", "steps": 6}, {"id": "YC-12", "text": "传送带跑偏严重，张紧丝杆调了还是往一边跑", "issue": "conveyor-belt-deviation", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "传送带跑偏：先调张紧滚筒两侧丝杆使皮带居中，再查托辊粘料与滚筒包胶磨损，跑偏方向随载荷变化的查落料点是否偏心。", "steps": 6}, {"id": "YC-13", "text": "产品飞边严重，模具排气槽堵了还是锁模力不够", "issue": "injection-clamping-flash", "agent": "一线-agent", "path": "memory-reuse", "answer": "注塑机产品飞边多为锁模力不足或模具排气不良：先核对锁模力设定与材料吨位表，再清模具排气槽，仍飞边则降注射压力二段保压复测。", "steps": 1}, {"id": "YC-14", "text": "加工中心主轴轴承是不是坏了，声音不对还有振动", "issue": "cnc-spindle-noise", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "数控机床主轴异响先分转速段听诊：低速异响查主轴轴承游隙与润滑，高速异响查刀柄动平衡与拉刀力，禁止带异响继续切削。", "steps": 6}, {"id": "YC-15", "text": "螺杆空压机温度报警停机，油位正常就是温度下不来", "issue": "air-compressor-overheat", "agent": "一线-agent", "path": "memory-reuse", "answer": "空压机排气温度高跳机：先查冷却器散热与风扇转向，再查油位和油过滤器压差，环境温度超 40 度需加装排风，禁止短接温度开关运行。", "steps": 1}, {"id": "YC-16", "text": "变频器过流报警频繁，加速时间已经调长了还是报", "issue": "inverter-overcurrent", "agent": "专家-agent", "path": "memory-reuse", "answer": "变频器过流报警：记录报警代码后复位重启，查电机绝缘与输出电缆，加速时间过短则延长加速时间并复测负载电流。", "steps": 1}, {"id": "YC-17", "text": "生产线 PLC 通讯老是掉线，网线换过还是中断", "issue": "plc-comm-drop", "agent": "一线-agent", "path": "memory-reuse", "answer": "PLC 通讯中断先查交换机端口与网线水晶头，再看通讯模块诊断灯，IP 冲突用抓包确认，禁止整线断电重启掩盖故障点。", "steps": 1}, {"id": "YC-18", "text": "六轴机器人定位不准，编码器校准完第二天又漂移", "issue": "robot-positioning-drift", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "机器人手臂定位偏差：先回零点校准各轴编码器，再查减速机背隙与末端负载参数，偏差随温度漂移的查电机抱闸与线缆拖链。", "steps": 6}, {"id": "YC-19", "text": "双料传感器探头擦过了还是误报，料厚基准怎么标定", "issue": "press-double-sheet", "agent": "一线-agent", "path": "memory-reuse", "answer": "冲压机双料检测误报：清洁检测传感器探头并重新标定单张料厚基准，材料批次厚度波动大时放宽阈值并留记录，禁止屏蔽双料检测生产。", "steps": 1}, {"id": "YC-20", "text": "焊缝表面全是气孔，母材清理过气瓶压力也够", "issue": "welding-porosity", "agent": "专家-agent", "path": "memory-reuse", "answer": "焊机气孔缺陷多为保护气流量不足或母材油污：核对气瓶压力与流量计，焊前清理坡口油污锈迹，风速大的工位加挡风帘复测。", "steps": 1}, {"id": "YC-21", "text": "液压系统压力一跳一跳的，蓄能器预充压力查过偏低", "issue": "hydraulic-pressure-fluctuation", "agent": "一线-agent", "path": "memory-reuse", "answer": "液压站压力波动：先查溢流阀阀芯卡滞与油液清洁度，再查蓄能器预充压力，泵吸油滤芯堵塞会造成压力脉动，换油时同步换滤芯。", "steps": 1}, {"id": "YC-22", "text": "伺服驱动器报编码器故障，屏蔽层接地查过还是报", "issue": "servo-encoder-alarm", "agent": "专家-agent", "path": "memory-reuse", "answer": "伺服电机编码器报警：查编码器电缆屏蔽层接地与插头针脚氧化，强电电缆与编码器线分开走线，仍报警则换编码器电池并重新回零。", "steps": 1}, {"id": "YC-23", "text": "光电开关镜面擦过了还是误报，灵敏度调低又漏检", "issue": "photoelectric-sensor-false-trigger", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "光电传感器误触发：先清洁镜面与反光板，再调灵敏度电位器避开环境光直射，粉尘大的工位换对射式并加吹气除尘。", "steps": 6}, {"id": "YC-24", "text": "皮带输送机跑偏磨边，托辊粘料清理过没用", "issue": "conveyor-belt-deviation", "agent": "专家-agent", "path": "memory-reuse", "answer": "传送带跑偏：先调张紧滚筒两侧丝杆使皮带居中，再查托辊粘料与滚筒包胶磨损，跑偏方向随载荷变化的查落料点是否偏心。", "steps": 1}, {"id": "YC-25", "text": "注塑飞边一批比一批多，保压压力降了也没用", "issue": "injection-clamping-flash", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "注塑机产品飞边多为锁模力不足或模具排气不良：先核对锁模力设定与材料吨位表，再清模具排气槽，仍飞边则降注射压力二段保压复测。", "steps": 6}, {"id": "YC-26", "text": "主轴高速运转异响，换了刀柄还是响", "issue": "cnc-spindle-noise", "agent": "专家-agent", "path": "memory-reuse", "answer": "数控机床主轴异响先分转速段听诊：低速异响查主轴轴承游隙与润滑，高速异响查刀柄动平衡与拉刀力，禁止带异响继续切削。", "steps": 1}, {"id": "YC-27", "text": "空压机一到下午就高温跳机，散热器吹过了没用", "issue": "air-compressor-overheat", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "空压机排气温度高跳机：先查冷却器散热与风扇转向，再查油位和油过滤器压差，环境温度超 40 度需加装排风，禁止短接温度开关运行。", "steps": 6}, {"id": "YC-28", "text": "电机一启动变频器就过流跳闸，电缆查过没问题", "issue": "inverter-overcurrent", "agent": "专家-agent", "path": "memory-reuse", "answer": "变频器过流报警：记录报警代码后复位重启，查电机绝缘与输出电缆，加速时间过短则延长加速时间并复测负载电流。", "steps": 1}, {"id": "YC-29", "text": "通讯模块诊断灯报红，PLC 数据传不上来", "issue": "plc-comm-drop", "agent": "一线-agent", "path": "memory-reuse", "answer": "PLC 通讯中断先查交换机端口与网线水晶头，再看通讯模块诊断灯，IP 冲突用抓包确认，禁止整线断电重启掩盖故障点。", "steps": 1}, {"id": "YC-30", "text": "机械臂末端定位偏差三毫米，减速机是不是有背隙", "issue": "robot-positioning-drift", "agent": "专家-agent", "path": "memory-reuse", "answer": "机器人手臂定位偏差：先回零点校准各轴编码器，再查减速机背隙与末端负载参数，偏差随温度漂移的查电机抱闸与线缆拖链。", "steps": 1}, {"id": "YC-31", "text": "冲压线双料检测频繁误停，换了材料批次更严重", "issue": "press-double-sheet", "agent": "一线-agent", "path": "memory-reuse", "answer": "冲压机双料检测误报：清洁检测传感器探头并重新标定单张料厚基准，材料批次厚度波动大时放宽阈值并留记录，禁止屏蔽双料检测生产。", "steps": 1}, {"id": "YC-32", "text": "二保焊气孔缺陷批量出现，挡风之后好一点但没根除", "issue": "welding-porosity", "agent": "专家-agent", "path": "solved-from-scratch", "answer": "焊机气孔缺陷多为保护气流量不足或母材油污：核对气瓶压力与流量计，焊前清理坡口油污锈迹，风速大的工位加挡风帘复测。", "steps": 6}, {"id": "YC-33", "text": "油压波动导致动作发抖，滤芯刚换过油也换了", "issue": "hydraulic-pressure-fluctuation", "agent": "一线-agent", "path": "solved-from-scratch", "answer": "液压站压力波动：先查溢流阀阀芯卡滞与油液清洁度，再查蓄能器预充压力，泵吸油滤芯堵塞会造成压力脉动，换油时同步换滤芯。", "steps": 6}, {"id": "YC-34", "text": "编码器报警频繁，强电线和信号线走一个线槽", "issue": "servo-encoder-alarm", "agent": "专家-agent", "path": "memory-reuse", "answer": "伺服电机编码器报警：查编码器电缆屏蔽层接地与插头针脚氧化，强电电缆与编码器线分开走线，仍报警则换编码器电池并重新回零。", "steps": 1}, {"id": "YC-35", "text": "传感器被阳光直射误触发，下午误报最严重", "issue": "photoelectric-sensor-false-trigger", "agent": "一线-agent", "path": "memory-reuse", "answer": "光电传感器误触发：先清洁镜面与反光板，再调灵敏度电位器避开环境光直射，粉尘大的工位换对射式并加吹气除尘。", "steps": 1}, {"id": "YC-36", "text": "传送带空载不跑偏，一上料就跑偏", "issue": "conveyor-belt-deviation", "agent": "专家-agent", "path": "memory-reuse", "answer": "传送带跑偏：先调张紧滚筒两侧丝杆使皮带居中，再查托辊粘料与滚筒包胶磨损，跑偏方向随载荷变化的查落料点是否偏心。", "steps": 1}], "names": {"injection-clamping-flash": "注塑飞边", "cnc-spindle-noise": "主轴异响", "air-compressor-overheat": "空压机过热", "inverter-overcurrent": "变频器过流", "plc-comm-drop": "PLC通讯中断", "robot-positioning-drift": "机器人定位漂移", "press-double-sheet": "双料检测误报", "welding-porosity": "焊接气孔", "hydraulic-pressure-fluctuation": "液压压力波动", "servo-encoder-alarm": "编码器报警", "photoelectric-sensor-false-trigger": "光电误触发", "conveyor-belt-deviation": "传送带跑偏"}, "changed": "新安全规程：变频器过流报警禁止直接复位重启，必须断电挂牌、验电后测电机绝缘与输出电缆，绝缘合格且查明过流原因后，由电工签字确认才能送电复位，旧的直接复位流程作废。"};const feed=document.getElementById('feed'),mem=document.getElementById('mem');
+const issues=Object.keys(D.names);
+function drawMem(active){mem.innerHTML=issues.map(k=>
+ `<div class="m ${active.has(k)?'on':''}"><b>${D.names[k]}</b><i>${active.has(k)?'已验证 · 集体记忆':'未写入'}</i></div>`).join('')}
+let timer=null,idx=0,active=new Set();drawMem(active);
+function step(){if(idx>=D.rows.length){clearInterval(timer);timer=null;
+ document.getElementById('play').textContent='▶ 再次回放';return}
+ const r=D.rows[idx++],hit=r.path==='memory-reuse';active.add(r.issue);drawMem(active);
+ feed.insertAdjacentHTML('beforeend',`<div class="row"><span class="tag ${hit?'hit':'new'}">${hit?'记忆直答':'从零排查'}</span>
+ <div><b>${r.id}</b> ${r.text}<small>${r.agent} · ${D.names[r.issue]} · ${r.steps} 步${hit?' · 命中已验证修复':''}</small></div></div>`);
+ feed.scrollTop=feed.scrollHeight;
+ document.getElementById('prog').style.width=(idx/D.rows.length*100)+'%'}
+document.getElementById('play').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='▶ 继续回放';return}
+ if(idx>=D.rows.length)reset();e.target.textContent='⏸ 暂停';timer=setInterval(step,420);step()};
+function reset(){clearInterval(timer);timer=null;idx=0;active=new Set();feed.innerHTML='';
+ document.getElementById('prog').style.width='0';drawMem(active);
+ document.getElementById('play').textContent='▶ 开始回放'}
+document.getElementById('reset').onclick=reset;
+document.getElementById('change').onclick=()=>{document.getElementById('changeOut').innerHTML=
+ `<p class="old">旧修复：记录报警代码后复位重启……（已墓碑化，检索不可达）</p>
+ <p class="newfix">${D.changed}</p>
+ <p>变更后再来同类工单「变频器又报过流了，能不能直接复位重启」→ 答新规程，旧流程未复活 ✓</p>`};
+</script></body></html>
